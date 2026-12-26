@@ -12,12 +12,15 @@ jobs:
 
     strategy:
       matrix:
-        ruby: ['4.0', '3.4', '3.3', '3.2']
+        ruby: ['4.1', '4.0', '3.4', '3.3', '3.2']
 
     env:
       BUNDLE_WITH: 'development_common development_test'
       BUNDLE_WITHOUT: 'development_lint development_local'
       RUBYOPT: '--enable-frozen-string-literal'
+      # TODO
+      # Remove it after migrating the unreleased SystemRDL gem
+      USE_STABLE_SYSTEMRDL_GEM: true
 
     steps:
       - uses: actions/checkout@v7
